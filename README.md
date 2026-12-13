@@ -5,6 +5,10 @@ stack. See [HONEST_PROVENANCE.md](HONEST_PROVENANCE.md) for the exact
 provenance statement: the historical sentra source repository is unavailable,
 and this repository is a new, separately owned rebuild - not a restoration.
 
+## Scope and data boundary
+
+Clinical status and accepted data types are UNKNOWN. The excerpt does not establish a non-clinical, no-PHI, no-patient-data, or synthetic-only boundary.
+
 ## Contract
 
 - `GET /healthz` only. Requires a valid W3C `traceparent` request header,
@@ -35,3 +39,13 @@ Pushes to protected main run `.github/workflows/ghcr-build-push.yml`, which
 builds the root Dockerfile, pushes by immutable digest to
 `ghcr.io/szl-holdings/sentra`, and keyless-signs it with the exact workflow
 identity the szl-build-env supply-chain gate verifies.
+
+
+
+## What this is NOT
+
+- It is not a restoration of the historical sentra source repository, which is unavailable; it is a new, separately owned rebuild.
+- It does not expose any endpoint other than `GET /healthz`.
+- It requires a valid W3C `traceparent` request header.
+- It does not admit OTLP span export beyond loopback or cluster-local destinations configured via `SZL_OTLP_ENDPOINT`; no other egress exists.
+- It has no third-party runtime dependencies.
